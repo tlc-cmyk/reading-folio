@@ -78,7 +78,7 @@ export function hideJournal() {
 
 function renderChrome() {
   const name = state.profile.name;
-  $("#greeting").textContent = name ? `你好，${name}` : "歡迎嚟到墨晷";
+  $("#greeting").textContent = name ? `你好，${name}` : "歡迎嚟到一生一存摺";
   const total = grandTotalSec(state.books);
   const el = $("#grand-total");
   if (lastGrand !== total && lastGrand > 0 && total > lastGrand) {
