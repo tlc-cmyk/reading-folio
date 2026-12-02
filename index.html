@@ -54,12 +54,27 @@
               <button type="submit" class="btn-ink" id="enter-btn">翻開這一頁</button>
             </form>
           </div>
+          <button type="button" class="page-curl" id="page-curl" aria-label="翻開這一頁"></button>
         </div>
         <div class="page page-leaf" id="page-leaf">
           <div class="page-face leaf-front"></div>
           <div class="page-face leaf-back">
             <div class="leaf-inner">
               <p class="page-quote">字裡有光陰。</p>
+              <span class="page-quote-mark">-LWFSS-</span>
+            </div>
+          </div>
+        </div>
+        <div class="page page-leaf turn-leaf" id="turn-leaf" aria-hidden="true">
+          <div class="page-face leaf-front">
+            <div class="leaf-front-inner">
+              <p class="page-quote">一頁一頁，把日子存起來。</p>
+              <span class="page-quote-mark">-LWFSS-</span>
+            </div>
+          </div>
+          <div class="page-face leaf-back">
+            <div class="leaf-inner is-shown">
+              <p class="page-quote">書頁翻過，時間就留下痕跡。</p>
               <span class="page-quote-mark">-LWFSS-</span>
             </div>
           </div>
@@ -82,6 +97,7 @@
           </div>
         </div>
       </div>
+      <p class="flip-hint" id="flip-hint" aria-live="polite"></p>
     </div>
   </section>
 

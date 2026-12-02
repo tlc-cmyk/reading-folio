@@ -1367,6 +1367,108 @@ img {
   pointer-events: none;
 }
 
+.book.is-closed .cover {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.book.is-closed .page-right,
+.book.is-closed .page-curl {
+  pointer-events: none;
+}
+
+.book.is-open .page-curl {
+  pointer-events: auto;
+}
+
+.book.is-open .turn-leaf.is-turned {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.turn-leaf {
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.leaf-front-inner,
+.leaf-inner.is-shown {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1.4rem 1.2rem 1.2rem 1.5rem;
+  opacity: 1;
+}
+
+.page-curl {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 0 3px 0;
+  z-index: 7;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(225deg, #fffaf0 0 48%, #d9ccb3 50%, #efe6d4 52% 100%);
+  box-shadow:
+    -3px -3px 8px rgba(40, 28, 14, 0.12),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.7);
+  transform-origin: 0 0;
+  transition: transform 0.35s var(--ease-out, ease), opacity 0.4s ease;
+}
+
+.book.is-open .page-curl {
+  opacity: 1;
+}
+
+.book.is-open .page-right .page-inner {
+  padding-bottom: 3.2rem;
+}
+
+.page-curl:hover,
+.page-curl:focus-visible {
+  transform: scale(1.06);
+}
+
+.page-curl::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(225deg, transparent 46%, rgba(80, 55, 20, 0.12) 50%, transparent 54%);
+  pointer-events: none;
+}
+
+.flip-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-literary);
+  font-size: 0.86rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft, #5b5346);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+
+.flip-hint.is-on {
+  opacity: 0.88;
+  transform: translateY(0);
+}
+
 
 .endpaper-page {
   position: absolute;
