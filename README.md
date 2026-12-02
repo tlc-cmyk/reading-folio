@@ -52,7 +52,7 @@ python3 -m http.server 8080
 
 - 原生 HTML、CSS、JavaScript（無需建置步驟）
 - [GSAP](https://gsap.com/) 負責入場字體、立體揭書同微動畫
-- 字體：Noto Serif TC、Noto Sans TC、Cormorant Garamond
+- 字體：Noto Serif TC、Noto Sans TC、Cormorant Garamond；封面上嘅書用 LXGW WenKai TC（霞鶩文楷）
 - 資料：瀏覽器 `localStorage`
 - 發佈：GitHub Pages
 

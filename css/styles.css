@@ -19,6 +19,7 @@
   --font-serif: "Noto Serif TC", "Songti TC", "Noto Serif CJK TC", serif;
   --font-sans: "Noto Sans TC", "PingFang HK", "Noto Sans CJK TC", sans-serif;
   --font-display: "Cormorant Garamond", "Noto Serif TC", serif;
+  --font-literary: "LXGW WenKai TC", "Kaiti TC", "STKaiti", "KaiTi", "Noto Serif TC", serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
   --header-h: 7.5rem;
@@ -283,9 +284,9 @@ img {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) rotate(90deg);
-  font-family: var(--font-serif);
-  font-size: 0.55rem;
-  letter-spacing: 0.14em;
+  font-family: var(--font-literary);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
   color: #c4a056;
   white-space: nowrap;
   opacity: 0.85;
@@ -403,7 +404,8 @@ img {
 
 .page-quote {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-literary);
+  font-weight: 400;
   font-size: 1.15rem;
   letter-spacing: 0.18em;
   color: var(--forest);
@@ -485,11 +487,11 @@ img {
 
 .cover-title {
   margin: 1rem 0 0.7rem;
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 1.28rem;
-  letter-spacing: 0.12em;
-  text-indent: 0.12em;
+  font-family: var(--font-literary);
+  font-weight: 700;
+  font-size: 1.32rem;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
   color: #d4b56a;
   white-space: nowrap;
 }
@@ -504,9 +506,10 @@ img {
 
 .cover-sub {
   margin-top: 0.75rem;
-  font-family: var(--font-serif);
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
+  font-family: var(--font-literary);
+  font-weight: 400;
+  font-size: 0.76rem;
+  letter-spacing: 0.22em;
   color: #c9b27a;
 }
 
@@ -520,19 +523,19 @@ img {
 
 .welcome-kicker {
   margin: 0 0 0.45rem;
-  font-family: var(--font-display);
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-literary);
+  font-weight: 400;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
   color: var(--gold-deep);
 }
 
 .welcome-title {
   margin: 0 0 0.9rem;
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 1.15rem;
-  letter-spacing: 0.1em;
+  font-family: var(--font-literary);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.12em;
   color: var(--forest);
 }
 
