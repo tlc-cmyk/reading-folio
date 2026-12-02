@@ -1,0 +1,13 @@
+{
+  "name": "墨晷　閱讀時光手記",
+  "short_name": "墨晷",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3efe6",
+  "theme_color": "#1c3a2c",
+  "lang": "zh-HK",
+  "icons": [
+    { "src": "./assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "./assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
