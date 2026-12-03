@@ -221,8 +221,8 @@ img {
 /* ========== 3D book ========== */
 .stage {
   position: relative;
-  width: min(720px, 100%);
-  height: 380px;
+  width: min(660px, 100%);
+  height: 390px;
   margin: 0.5rem auto 0;
   perspective: 1100px;
   perspective-origin: 50% 45%;
@@ -247,8 +247,8 @@ img {
 
 .book {
   position: relative;
-  width: 280px;
-  height: 292px;
+  width: 220px;
+  height: 306px;
   transform-style: preserve-3d;
   transform: translateY(50px) rotateX(10deg) rotateY(-22deg);
   opacity: 0;
@@ -258,24 +258,54 @@ img {
 .book-back {
   position: absolute;
   inset: 0;
-  border-radius: 2px 5px 5px 2px;
-  background: linear-gradient(160deg, #163024, #0d1b14);
+  border-radius: 3px 8px 8px 3px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 12%),
+    linear-gradient(160deg, #163024, #0d1b14);
   box-shadow: 0 18px 40px var(--shadow-deep);
-  transform: translateZ(-16px);
+  transform: translateZ(-20px);
 }
 
 .book-spine {
   position: absolute;
   top: 0;
   left: 0;
-  width: 16px;
+  width: 20px;
   height: 100%;
   transform-origin: left center;
-  transform: rotateY(-90deg) translateX(-16px);
+  transform: rotateY(-90deg) translateX(-20px);
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent 40%),
-    linear-gradient(180deg, #1a3428 0%, #0f2018 50%, #1a3428 100%);
-  box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.35);
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, transparent 28%, rgba(0, 0, 0, 0.28) 100%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 36px,
+      rgba(196, 160, 86, 0.18) 36px 37px,
+      transparent 37px 39px,
+      rgba(0, 0, 0, 0.12) 39px 40px
+    ),
+    linear-gradient(180deg, #1c3a2c 0%, #0f2018 48%, #1a3428 100%);
+  box-shadow:
+    inset 2px 0 3px rgba(255, 255, 255, 0.08),
+    inset -3px 0 5px rgba(0, 0, 0, 0.4);
+}
+
+.book-spine::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background:
+    linear-gradient(
+      180deg,
+      #c4a056 0 4px,
+      #8a6432 4px 6px,
+      transparent 6px calc(100% - 6px),
+      #8a6432 calc(100% - 6px) calc(100% - 4px),
+      #c4a056 calc(100% - 4px)
+    );
+  pointer-events: none;
 }
 
 .book-spine::after {
@@ -286,48 +316,62 @@ img {
   transform: translate(-50%, -50%) rotate(90deg);
   font-family: var(--font-literary);
   font-size: 0.58rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   color: #c4a056;
   white-space: nowrap;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .page-stack {
   position: absolute;
-  inset: 3px 0 3px 4px;
-  background: linear-gradient(90deg, #efe8d8, #f7f2e8 8%, #f4efe4);
+  inset: 5px 1px 5px 5px;
+  background:
+    linear-gradient(90deg, #e8dcc6 0 3px, #efe8d8 3px, #f7f2e8 10%, #f4efe4);
   border-radius: 0 3px 3px 0;
-  box-shadow: inset 0 0 0 1px rgba(80, 60, 30, 0.06);
-  transform: translateZ(-1px);
+  box-shadow:
+    inset 0 0 0 1px rgba(80, 60, 30, 0.06),
+    1px 0 0 rgba(80, 55, 20, 0.06);
+  transform: translateZ(-2px);
 }
 
 .edge-side {
   position: absolute;
-  top: 3px;
-  right: -14px;
-  width: 16px;
-  bottom: 3px;
+  top: 2px;
+  right: -18px;
+  width: 22px;
+  bottom: 2px;
   background:
+    linear-gradient(180deg, rgba(80, 55, 20, 0.08), transparent 8%, transparent 92%, rgba(80, 55, 20, 0.1)),
     repeating-linear-gradient(
       to right,
-      #f8f3e8 0 2px,
-      #e4dac6 2px 3px
+      #f8f3e8 0 1px,
+      #efe6d4 1px 2px,
+      #e8dcc8 2px 3px
     );
-  transform: rotateY(78deg);
+  transform: rotateY(70deg);
   transform-origin: left center;
   border-radius: 0 2px 2px 0;
-  box-shadow: 1px 0 2px rgba(40,28,14,.15);
+  box-shadow:
+    2px 0 6px rgba(40, 28, 14, 0.18),
+    inset -1px 0 2px rgba(255, 255, 255, 0.35);
 }
 
 .edge-top {
   position: absolute;
   left: 6px;
-  right: 2px;
-  top: -4px;
-  height: 6px;
-  background: repeating-linear-gradient(to bottom, #f8f3e8, #e6dcc8 1px);
-  transform: rotateX(75deg);
+  right: 1px;
+  top: -6px;
+  height: 8px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      #f8f3e8 0 1px,
+      #ece3d2 1px 2px,
+      #e0d4be 2px 3px
+    );
+  transform: rotateX(72deg);
   transform-origin: bottom center;
+  box-shadow: 0 -1px 2px rgba(40, 28, 14, 0.08);
 }
 
 .page {
@@ -403,18 +447,20 @@ img {
   min-height: 0;
   width: 100%;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-literary);
   font-weight: 400;
-  font-size: 0.68rem;
-  line-height: 1.55;
-  letter-spacing: 0.02em;
+  font-size: 0.72rem;
+  line-height: 1.65;
+  letter-spacing: 0.025em;
   text-align: justify;
   text-justify: inter-ideograph;
   color: var(--forest-deep);
 }
 
 .preface p {
-  margin: 0 0 0.38em;
+  margin: 0 0 0.5em;
   text-indent: 1.6em;
 }
 
@@ -422,17 +468,28 @@ img {
   margin-bottom: 0;
 }
 
+.preface-more {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding-top: 0.4rem;
+  text-indent: 0 !important;
+  text-align: right;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--gold-deep);
+}
+
 .leaf-inner:has(.preface),
 .leaf-inner.is-shown:has(.preface),
 .endpaper-page:has(.preface) {
   justify-content: flex-start;
   align-items: stretch;
-  padding: 0.58rem 0.62rem 0.5rem 0.7rem;
+  padding: 0.72rem 0.7rem 0.62rem 0.78rem;
 }
 
 .endpaper-page:has(.preface) {
-  inset: 12px 10px 12px 14px;
-  padding: 0.48rem 0.5rem 0.42rem 0.55rem;
+  inset: 14px 12px 14px 16px;
+  padding: 0.75rem 0.7rem 0.65rem 0.8rem;
 }
 
 .leaf-inner {
@@ -468,11 +525,13 @@ img {
   top: 0;
   right: -1px;
   bottom: 0;
-  width: 6px;
-  background: linear-gradient(180deg, #2d5a44, #102218);
+  width: 8px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1), transparent 40%, rgba(0, 0, 0, 0.35)),
+    linear-gradient(180deg, #2d5a44, #102218);
   transform: rotateY(90deg) translateZ(0);
   transform-origin: right center;
-  box-shadow: inset 0 0 3px rgba(0,0,0,.35);
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.35);
 }
 
 .cover-outer,
@@ -480,25 +539,36 @@ img {
   position: absolute;
   inset: 0;
   backface-visibility: hidden;
-  border-radius: 2px 6px 6px 2px;
+  border-radius: 3px 8px 8px 3px;
 }
 
 .cover-outer {
   background:
-    linear-gradient(115deg, rgba(255, 255, 255, 0.1), transparent 36%, rgba(0, 0, 0, 0.18)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.035) 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.12), transparent 36%, rgba(0, 0, 0, 0.2)),
     linear-gradient(180deg, #244836 0%, #1c3a2c 42%, #15291f 100%);
   box-shadow:
-    inset 0 0 0 1px rgba(196, 160, 86, 0.18),
-    inset 8px 0 12px rgba(0, 0, 0, 0.2),
+    inset 0 0 0 1px rgba(196, 160, 86, 0.2),
+    inset 8px 0 14px rgba(0, 0, 0, 0.22),
+    inset 0 0 40px rgba(0, 0, 0, 0.08),
     2px 4px 16px rgba(0, 0, 0, 0.25);
 }
 
 .cover-outer::before {
   content: "";
   position: absolute;
-  inset: 10px;
+  inset: 11px;
   border: 1px solid rgba(196, 160, 86, 0.45);
-  border-radius: 1px;
+  border-radius: 2px;
   pointer-events: none;
 }
 
@@ -1326,25 +1396,29 @@ img {
     width: 100%;
   }
   .book {
-    width: 200px;
-    height: 214px;
+    width: 156px;
+    height: 216px;
   }
   .preface {
-    font-size: 0.5rem;
-    line-height: 1.46;
-    letter-spacing: 0.015em;
+    font-size: 0.52rem;
+    line-height: 1.55;
+    letter-spacing: 0.02em;
   }
   .preface p {
-    margin-bottom: 0.28em;
+    margin-bottom: 0.38em;
+  }
+  .preface-more {
+    font-size: 0.48rem;
+    padding-top: 0.25rem;
   }
   .leaf-inner:has(.preface),
   .leaf-inner.is-shown:has(.preface),
   .endpaper-page:has(.preface) {
-    padding: 0.38rem 0.4rem 0.32rem 0.45rem;
+    padding: 0.45rem 0.42rem 0.38rem 0.48rem;
   }
   .endpaper-page:has(.preface) {
     inset: 8px 7px 8px 10px;
-    padding: 0.32rem 0.34rem 0.28rem 0.38rem;
+    padding: 0.38rem 0.36rem 0.32rem 0.4rem;
   }
   .welcome-title {
     font-size: 1.02rem;
@@ -1415,17 +1489,24 @@ img {
     height: 310px;
   }
   .book {
-    width: 224px;
+    width: 170px;
     height: 236px;
   }
   .preface {
-    font-size: 0.54rem;
-    line-height: 1.5;
+    font-size: 0.56rem;
+    line-height: 1.58;
+  }
+  .preface p {
+    margin-bottom: 0.4em;
+  }
+  .preface-more {
+    font-size: 0.5rem;
+    padding-top: 0.28rem;
   }
   .leaf-inner:has(.preface),
   .leaf-inner.is-shown:has(.preface),
   .endpaper-page:has(.preface) {
-    padding: 0.42rem 0.46rem 0.36rem 0.5rem;
+    padding: 0.5rem 0.48rem 0.42rem 0.52rem;
   }
 }
 
@@ -1436,6 +1517,10 @@ img {
 .book.is-closed .cover {
   pointer-events: auto;
   cursor: pointer;
+}
+
+.book.is-open .cover {
+  z-index: 1;
 }
 
 .book.is-closed .page-right,

@@ -24,7 +24,7 @@ function markBookOpen(book) {
   book.classList.remove("is-closed");
   book.classList.add("is-open");
   book.setAttribute("role", "group");
-  book.setAttribute("aria-label", "一本打開了的書，可按頁角翻頁");
+  book.setAttribute("aria-label", "一本打開了的書，可按右下頁角續讀下一頁");
   book.removeAttribute("aria-hidden");
 }
 
@@ -38,15 +38,8 @@ function resetTurnLeaf(gsap) {
 function openShadowWidth() {
   const book = document.querySelector("#book");
   const width = book?.getBoundingClientRect().width;
-  return Math.round((width || 280) * 2.2);
+  return Math.round((width || 220) * 2.2);
 }
-
-function openBookShift() {
-  // On a narrow phone the open spread is slightly wider than the viewport
-  // after perspective. Nudge the book left so the right page-curl stays on screen.
-  return window.innerWidth <= 600 ? -16 : 0;
-}
-
 function setOpenBookPose() {
   const gsap = gsapRef();
   const book = document.querySelector("#book");
@@ -56,14 +49,14 @@ function setOpenBookPose() {
   const welcome = document.querySelector("#welcome-page");
   const leafInner = document.querySelector(".leaf-inner");
   if (!gsap) return;
-  gsap.set(book, { opacity: 1, y: 0, x: openBookShift(), xPercent: 50, rotateX: 6, rotateY: 0 });
+  gsap.set(book, { opacity: 1, y: 0, xPercent: 50, rotateX: 6, rotateY: 0 });
   gsap.set(cover, { rotateY: -158 });
   gsap.set(leaf, { rotateY: -152 });
   gsap.set(shadow, { opacity: 1, width: openShadowWidth(), xPercent: -50, left: "50%" });
   gsap.set([welcome, leafInner], { opacity: 1 });
   markBookOpen(book);
   resetTurnLeaf(gsap);
-  showFlipHint("按住右下頁角，翻一翻");
+  showFlipHint("按住右下頁角，續讀下一頁");
 }
 
 function showCopyInstant() {
@@ -102,7 +95,7 @@ function attachBookFlip({ gsap, tl, book, cover, leaf, shadow, welcome, leafInne
     opened = true;
     busy = false;
     markBookOpen(book);
-    showFlipHint("按住右下頁角，翻一翻");
+    showFlipHint("按住右下頁角，續讀下一頁");
     finish?.();
   };
 
@@ -117,7 +110,7 @@ function attachBookFlip({ gsap, tl, book, cover, leaf, shadow, welcome, leafInne
       afterOpen();
       return;
     }
-    gsap.to(book, { x: openBookShift(), xPercent: 50, rotateX: 6, rotateY: 0, duration: 1.8, ease: "power2.inOut" });
+    gsap.to(book, { xPercent: 50, rotateX: 6, rotateY: 0, duration: 1.8, ease: "power2.inOut" });
     gsap.to(shadow, { width: openShadowWidth(), xPercent: -50, left: "50%", opacity: 1, duration: 1.8, ease: "power2.inOut" });
     gsap.to(cover, { rotateY: -158, duration: 1.9, ease: "power2.inOut" });
     gsap.to(leaf, { rotateY: -152, duration: 1.8, ease: "power2.inOut", delay: 0.12 });
@@ -142,7 +135,7 @@ function attachBookFlip({ gsap, tl, book, cover, leaf, shadow, welcome, leafInne
       turnLeaf.classList.toggle("is-turned", forward);
       turnLeaf.style.opacity = forward ? "1" : "0";
       turnLeaf.style.transform = forward ? "rotateY(-156deg)" : "rotateY(0deg)";
-      showFlipHint(forward ? "撳左邊書頁，可以翻返去" : "按住右下頁角，翻一翻");
+      showFlipHint(forward ? "撳左邊書頁，可以翻返去" : "按住右下頁角，續讀下一頁");
       return;
     }
     busy = true;
@@ -155,7 +148,7 @@ function attachBookFlip({ gsap, tl, book, cover, leaf, shadow, welcome, leafInne
         turned = forward;
         turnLeaf.classList.toggle("is-turned", forward);
         if (!forward) gsap.set(turnLeaf, { opacity: 0, rotateY: 0 });
-        showFlipHint(forward ? "撳左邊書頁，可以翻返去" : "按住右下頁角，翻一翻");
+        showFlipHint(forward ? "撳左邊書頁，可以翻返去" : "按住右下頁角，續讀下一頁");
         busy = false;
       },
     });
@@ -262,12 +255,12 @@ function attachBookFlip({ gsap, tl, book, cover, leaf, shadow, welcome, leafInne
       if (!userTookOver && !opened) {
         opened = true;
         markBookOpen(book);
-        showFlipHint("按住右下頁角，翻一翻");
+        showFlipHint("按住右下頁角，續讀下一頁");
       }
       prior?.();
     });
   } else if (opened) {
-    showFlipHint("按住右下頁角，翻一翻");
+    showFlipHint("按住右下頁角，續讀下一頁");
   }
 
   detachBookFlip = () => {
@@ -358,7 +351,7 @@ export async function playEntrance({ returning = false, onReady }) {
     .addLabel("open", start + 4.05)
     .to(
       book,
-      { x: openBookShift(), xPercent: 50, rotateX: 6, rotateY: 0, duration: 2.55, ease: "power2.inOut" },
+      { xPercent: 50, rotateX: 6, rotateY: 0, duration: 2.55, ease: "power2.inOut" },
       "open"
     )
     .to(cover, { rotateY: -158, duration: 2.65, ease: "power2.inOut" }, "open")
