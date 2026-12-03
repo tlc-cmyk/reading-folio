@@ -35,6 +35,18 @@ function resetTurnLeaf(gsap) {
   if (gsap) gsap.set(turnLeaf, { rotateY: 0, opacity: 0 });
 }
 
+function openShadowWidth() {
+  const book = document.querySelector("#book");
+  const width = book?.getBoundingClientRect().width;
+  return Math.round((width || 280) * 2.2);
+}
+
+function openBookShift() {
+  // On a narrow phone the open spread is slightly wider than the viewport
+  // after perspective. Nudge the book left so the right page-curl stays on screen.
+  return window.innerWidth <= 600 ? -16 : 0;
+}
+
 function setOpenBookPose() {
   const gsap = gsapRef();
   const book = document.querySelector("#book");
@@ -44,10 +56,10 @@ function setOpenBookPose() {
   const welcome = document.querySelector("#welcome-page");
   const leafInner = document.querySelector(".leaf-inner");
   if (!gsap) return;
-  gsap.set(book, { opacity: 1, y: 0, xPercent: 50, rotateX: 6, rotateY: 0 });
+  gsap.set(book, { opacity: 1, y: 0, x: openBookShift(), xPercent: 50, rotateX: 6, rotateY: 0 });
   gsap.set(cover, { rotateY: -158 });
   gsap.set(leaf, { rotateY: -152 });
-  gsap.set(shadow, { opacity: 1, width: 600, xPercent: -50, left: "50%" });
+  gsap.set(shadow, { opacity: 1, width: openShadowWidth(), xPercent: -50, left: "50%" });
   gsap.set([welcome, leafInner], { opacity: 1 });
   markBookOpen(book);
   resetTurnLeaf(gsap);
@@ -105,8 +117,8 @@ function attachBookFlip({ gsap, tl, book, cover, leaf, shadow, welcome, leafInne
       afterOpen();
       return;
     }
-    gsap.to(book, { xPercent: 50, rotateX: 6, rotateY: 0, duration: 1.8, ease: "power2.inOut" });
-    gsap.to(shadow, { width: 600, xPercent: -50, left: "50%", opacity: 1, duration: 1.8, ease: "power2.inOut" });
+    gsap.to(book, { x: openBookShift(), xPercent: 50, rotateX: 6, rotateY: 0, duration: 1.8, ease: "power2.inOut" });
+    gsap.to(shadow, { width: openShadowWidth(), xPercent: -50, left: "50%", opacity: 1, duration: 1.8, ease: "power2.inOut" });
     gsap.to(cover, { rotateY: -158, duration: 1.9, ease: "power2.inOut" });
     gsap.to(leaf, { rotateY: -152, duration: 1.8, ease: "power2.inOut", delay: 0.12 });
     gsap.to(leafInner, { opacity: 1, duration: 0.7, ease: "power2.out", delay: 0.9 });
@@ -346,12 +358,12 @@ export async function playEntrance({ returning = false, onReady }) {
     .addLabel("open", start + 4.05)
     .to(
       book,
-      { xPercent: 50, rotateX: 6, rotateY: 0, duration: 2.55, ease: "power2.inOut" },
+      { x: openBookShift(), xPercent: 50, rotateX: 6, rotateY: 0, duration: 2.55, ease: "power2.inOut" },
       "open"
     )
     .to(cover, { rotateY: -158, duration: 2.65, ease: "power2.inOut" }, "open")
     .to(leaf, { rotateY: -152, duration: 2.5, ease: "power2.inOut" }, "open+=0.22")
-    .to(shadow, { width: 600, duration: 2.4, ease: "power2.inOut" }, "open")
+    .to(shadow, { width: openShadowWidth(), duration: 2.4, ease: "power2.inOut" }, "open")
     .to(leafInner, { opacity: 1, duration: 0.8, ease: "power2.out" }, "open+=1.55")
     .to(welcome, { opacity: 1, duration: 0.9, ease: "power2.out" }, "open+=1.85");
 
