@@ -221,8 +221,8 @@ img {
 /* ========== 3D book ========== */
 .stage {
   position: relative;
-  width: min(640px, 100%);
-  height: 380px;
+  width: min(720px, 100%);
+  height: 540px;
   margin: 0.5rem auto 0;
   perspective: 1100px;
   perspective-origin: 50% 45%;
@@ -247,8 +247,8 @@ img {
 
 .book {
   position: relative;
-  width: 210px;
-  height: 292px;
+  width: 276px;
+  height: 428px;
   transform-style: preserve-3d;
   transform: translateY(50px) rotateX(10deg) rotateY(-22deg);
   opacity: 0;
@@ -393,9 +393,45 @@ img {
 
 .page-inner {
   height: 100%;
-  padding: 1.25rem 1.05rem 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0.62rem 0.68rem 0.5rem 0.78rem;
   opacity: 0;
   overflow: hidden;
+}
+
+.preface {
+  flex: 1 1 auto;
+  min-height: 0;
+  font-family: var(--font-literary);
+  font-weight: 400;
+  font-size: 0.66rem;
+  line-height: 1.54;
+  letter-spacing: 0.03em;
+  overflow: hidden;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  color: var(--forest-deep);
+}
+
+.preface p {
+  margin: 0 0 0.36em;
+  text-indent: 1.6em;
+}
+
+.preface p:last-child {
+  margin-bottom: 0;
+}
+
+.welcome-block {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  margin-top: 0.3rem;
+  padding-top: 0.3rem;
+  padding-right: 1.6rem;
+  border-top: 1px solid rgba(28, 58, 44, 0.12);
+  background: var(--paper-sheet);
 }
 
 .leaf-inner {
@@ -522,33 +558,33 @@ img {
 }
 
 .welcome-kicker {
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.15rem;
   font-family: var(--font-literary);
   font-weight: 400;
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
   color: var(--gold-deep);
 }
 
 .welcome-title {
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.28rem;
   font-family: var(--font-literary);
   font-weight: 700;
-  font-size: 1.2rem;
-  letter-spacing: 0.12em;
+  font-size: 0.86rem;
+  letter-spacing: 0.1em;
   color: var(--forest);
 }
 
 .welcome-form input {
   width: 100%;
-  margin-bottom: 0.75rem;
-  padding: 0.45rem 0.15rem 0.4rem;
+  margin-bottom: 0.35rem;
+  padding: 0.2rem 0.15rem 0.18rem;
   border: 0;
   border-bottom: 1px solid rgba(28, 58, 44, 0.28);
   background: transparent;
   border-radius: 0;
   font-family: var(--font-serif);
-  font-size: 0.95rem;
+  font-size: 0.8rem;
   outline: none;
 }
 
@@ -1278,29 +1314,42 @@ img {
 
 @media (max-width: 600px) {
   .entrance {
-    padding: 3.6rem 1.15rem 2rem;
-    overflow: hidden;
+    padding: 3.2rem 1.15rem 2rem;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
   .entrance-copy {
     text-align: left;
+    margin-bottom: 0.8rem;
+  }
+  .wordmark {
+    margin-bottom: 1.2rem;
   }
   .stage {
-    height: 300px;
+    height: 450px;
     width: 100%;
   }
   .book {
-    width: 150px;
-    height: 214px;
+    width: 200px;
+    height: 352px;
+  }
+  .preface {
+    font-size: 0.54rem;
+    line-height: 1.48;
+    letter-spacing: 0.02em;
+  }
+  .preface p {
+    margin-bottom: 0.32em;
   }
   .welcome-title {
-    font-size: 1.02rem;
+    font-size: 0.76rem;
   }
   .welcome-form input {
-    font-size: 0.86rem;
+    font-size: 0.74rem;
   }
   .btn-ink {
-    font-size: 0.74rem;
-    padding: 0.45rem 0.9rem;
+    font-size: 0.68rem;
+    padding: 0.32rem 0.75rem;
   }
   .detail-hero {
     grid-template-columns: 88px 1fr;
@@ -1343,23 +1392,30 @@ img {
 }
 
 
-@media (max-height: 740px) {
+@media (max-height: 740px) and (min-width: 601px) {
   .entrance {
-    padding-top: 3.2rem;
-    padding-bottom: 1.5rem;
+    padding-top: 1.6rem;
+    padding-bottom: 0.7rem;
   }
   .wordmark {
-    margin-bottom: 1.3rem;
+    margin-bottom: 0.7rem;
   }
   .headline {
-    font-size: clamp(2.1rem, 7vh, 3.4rem);
+    font-size: clamp(1.7rem, 5.6vh, 2.8rem);
+  }
+  .entrance-copy {
+    margin-bottom: 0.45rem;
   }
   .stage {
-    height: 310px;
+    height: 420px;
   }
   .book {
-    width: 168px;
-    height: 236px;
+    width: 248px;
+    height: 384px;
+  }
+  .preface {
+    font-size: 0.58rem;
+    line-height: 1.5;
   }
 }
 
@@ -1408,8 +1464,8 @@ img {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 46px;
-  height: 46px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border: 0;
   border-radius: 0 0 3px 0;
@@ -1431,7 +1487,7 @@ img {
 }
 
 .book.is-open .page-right .page-inner {
-  padding-bottom: 3.2rem;
+  padding-bottom: 0.5rem;
 }
 
 .page-curl:hover,
